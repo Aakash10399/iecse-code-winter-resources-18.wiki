@@ -104,10 +104,13 @@ public class Solution{
         String str = in.next();
         
         int len = str.length();
+
         System.out.println("The length of the string "+str+" is "+len);
         
         String s1 = "Hello",s2 = "World",s3;
+
         s3 = s1 + s2; // Concatenating strings
+
         System.out.println(s3);
         
         for(int i=0;i<s3.length();i++){
@@ -127,9 +130,11 @@ public class Solution{
             System.out.println("s5 equal to s4");
             
         String s6 = "";
+
         for(int i=0;i<26;i++){
             s6 += (char)(i+'a'); // shorthand operator +=
         }
+
         System.out.println(s6);
     }
 }
@@ -220,27 +225,36 @@ import java.util.*;
 public class Solution{
     public static void main(String[] args){
         ArrayList<Integer> v1 = new ArrayList<Integer>(Arrays.asList(new Integer[10]));
+
         for(int i=0;i<10;i++){
             v1.set(i,i);
         }
+
         for(int i=0;i<10;i++){
             System.out.println(v1.get(i));
         }
 
         ArrayList<Integer> v2 = new ArrayList<Integer>();
+
         System.out.println("Initial size is "+v2.size());
+
         for(int i=0;i<15;i++){
             v2.add(i); // cannot use set() as they cannot be indexed yet
         }
+
         for(int i=0;i<15;i++){
             System.out.println(v2.get(i));
         }
+
         System.out.println("Length of v1 : "+v1.size()+" and Length of v2 : "+v2.size());
 
         v2.ensureCapacity(50); // resize to 50
+
         if(!v2.isEmpty()) // isEmpty() function to check if arraylist is empty
             System.out.println("Size of v2 is "+v2.size());
+
         v2.clear(); // clear arraylist
+
         System.out.println("Size of v2 is now : "+v2.size());
     }
 }
@@ -264,14 +278,18 @@ C++ provides the sort(pointer_to_first_ele , pointer_to_last_ele) function to so
 Java equivalent is using Arrays.sort() and Collections.sort()
 ```Java
    int a[] = {5 , 4 , 3 , 2 , 1};
+
    Arrays.sort(a); // sort an array
+
    for(int i=0;i<5;i++)
        System.out.println(a[i]);
 
    ArrayList<Integer> v = new ArrayList<Integer>();
 
    for(int i=4;i>=0;i--) v.add(i);
+
    Collections.sort(v); // sort an arraylist
+
    for(int i=0;i<5;i++)
        System.out.println(v.get(i));
 ```
