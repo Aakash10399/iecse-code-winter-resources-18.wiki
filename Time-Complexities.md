@@ -1,0 +1,173 @@
+# Introduction
+Thinking of an efficient algorithm to solve a problem is one of the hardest tasks in competitive programming. Assessing your algorithm's efficiency is of upmost importance. This is where Time complexities are useful. They help us decide whether certain algorithms can solve the problem within the required time and space constraints. Time Complexity is one of the most important metrics of comparison for Algorithms.
+
+For example consider two different sorting algorithms, bubble and quick sort. [Bubble sort](https://www.geeksforgeeks.org/bubble-sort/) has a time complexity of O(N^2) whereas [Quick Sort](https://www.geeksforgeeks.org/quick-sort/) has a complexity of O(NlogN). Thus, we conclude that quick sort is more efficient than bubble sort. We will get into Big O notation later in this tutorial. 
+
+## Observation
+Let's look at an example code, 
+```cpp
+int func(int n)
+{
+    int sum=0;              //line 1
+    for(int i=0;i<n;i++)    //line 2
+        sum += i;           //line 3
+    return sum;             //line 4
+}
+```
+Let us now compute the number of times a statement is executed for each call of the function.
+    
+Line 1 and Line 4 are single statements and hence execute in one unit of time each.    
+
+Line 2 has a ```for``` loop which executes two statements, a check statement and an increment statement. The check statement runs exactly ``n+1`` times (It stops once the condition is false). The increment statement runs for exactly ``n`` times. This line contributes ``2n + 1`` to the total runtime.   
+
+Line 3 has two operations, addition an assignment. Each of these operations takes 1 unit time each. Since the loop runs ``n`` times, this line contributes ``2n`` to the total runtime.
+
+So, the total runtime can be written as a function of the input size ``n``. The function would be 
+
+<a href="http://www.codecogs.com/eqnedit.php?latex=f(n)&space;=&space;4n&plus;3" target="_blank"><img src="http://latex.codecogs.com/gif.latex?f(n)&space;=&space;4n&plus;3" title="f(n) = 4n+3" /></a>
+
+We can see that the function is linear with respect to the input size ```n```. 
+
+# Asymptotic Notations
+
+Let us dive into the different notations used for Algorithmic Complexities. There are three important notations we will look into.
+
+## Big Omega 
+&#937;-notation provides an _**asymptotic lower bound**_. For a given function g(n), we denote &#937;(g(n)) the set of functions
+
+
+![](http://latex2png.com/output//latex_92dec614768013d1b8cef31847b60052.png)  
+
+![Big Omega](http://www.includehelp.com/data-structure-tutorial/images/figure2.gif)
+
+The graph shows that the function _g ( n )_ forms a lower bound for the function _f ( n )_. Consider,
+
+![](http://latex2png.com/output//latex_bafb44bd7c89271effd927bb6f3e8183.png)
+
+Since,
+
+![](http://latex2png.com/output//latex_ebe1ee086ab9ce7c1200d2ec57b9ccf8.png)
+
+The function _g ( n )_ can be said to be a lower bound of _f ( n )_. We can then say that, 
+
+![](http://latex2png.com/output//latex_1d4b703c37b4e89b15609799d6184a79.png)
+
+>In summary &#937;(N) means it takes at least N steps.
+
+
+## Big Theta
+&#920;-notation provides an _**asymptotic tight bound**_. For a given function g(n), we denote &#920;(g(n)) the set of functions
+
+
+
+![](http://latex2png.com/output//latex_f262f9d1fc5659ba05b48978ea38b12e.png)   
+
+![Big Theta](https://i.stack.imgur.com/4U2AF.gif)
+
+The graph shows that the function _g ( n )_ forms both the upper and lower bound for the function _f ( n )_ with the right constants c1 and c2. Consider,
+
+![](http://latex2png.com/output//latex_141b779f89069e167ccb27c972fba5ec.png)
+
+
+![](http://latex2png.com/output//latex_856b7d8c66c537e9aafa383237609fa7.png)
+
+![](http://latex2png.com/output//latex_d7386f9413ebf4e6c57657ef21f52c6a.png)
+
+
+The function _g ( n )_ can be called an _**asymptotic tight bound**_ of _f ( n )_. We can then say that, 
+
+![](http://latex2png.com/output//latex_2e148d98f799cdcdd8c3162691eba774.png)
+
+
+## Big O
+&#927;-notation provides an _**asymptotic upper bound**_. For a given function g(n), we denote &#927;(g(n)) the set of functions
+
+![](http://latex2png.com/output//latex_bff68b92604c2b909615300ea651518c.png)
+
+
+![Big O](https://media.licdn.com/mpr/mpr/AAEAAQAAAAAAAAlDAAAAJGJiNmI2MTM4LWEyMGEtNDJhZS1hNjc2LWQ5NGNkYjIwNTkxMg.jpg)
+
+>In summary &#927;(N) means it takes at most N steps.
+>**In general we use the Big O notation for analyzing algorithms because it gives us an upper bound, and we are mostly concerned with the worst case scenarios.** 
+
+
+Let's look an example code. Consider that this code contains three different blocks which run sequentially , one after the other.
+```
+block 1 // runs in linear time
+block 2 // runs in quadratic time
+block 3 // runs in constant time
+``` 
+Now to calculate the overall time complexity of the above block of code, we can write the time function as the sum of runtimes of the individual blocks of code. That function would look like,
+
+![](http://latex2png.com/output//latex_626df39049f070c339b6d11d3838473b.png)
+
+This can be expanded as,
+
+![](http://latex2png.com/output//latex_684e4f74bc6b41f0b2b7af3359992a39.png)
+
+Since the Big O complexity gives us an upper bound, we can reduce that to,
+
+![](http://latex2png.com/output//latex_d3b7ace5a4ea00de878dde4b34fc3e8f.png)
+
+This equation ultimately boils down to   
+
+![](http://latex2png.com/output//latex_5e1754d7f49e0b609f4a275b80c1a99a.png)
+
+# Common Complexities
+We will now look into some of the most common complexities.
+## Constant Time or &#927;(1)
+This is when the algorithm runs in constant time ,i.e, doesn't depend on the size of the input. For example,
+```cpp
+int start = 10;
+int end = 20;
+int mid;
+mid = (start + end)/2;
+```
+
+## Linear Time or &#927;(N)
+This is when the runtime of the algorithm grows linearly with the size of the input. For example,
+```cpp
+for(int i=0;i<n;i++)
+    cout << i << endl;
+```
+
+## Quadratic Time or &#927;(N<sup>2</sup>)
+This is when the runtime of the algorithm grows quadratically with respect to the size of the input. For example,
+```cpp
+for(int i=0;i<n;i++)
+{
+    for(int j=0;j<n;j++)
+        cout << i+j << endl;
+}
+```
+
+## Logarithmic Time or &#927;(log N)
+This is when the algorithm breaks down into two subproblems. For example, the binary search algorithm follows &#927;(log N) complexity.
+```cpp
+int binsearch(int arr[],int low,int mid)
+{
+    int mid = (low + high)/2;
+    if(item == arr[mid])
+        return mid;
+    if(item > arr[mid])
+        return binsearch(arr,mid+1,high);
+    return binsearch(arr,low,mid-1);
+}
+``` 
+> The logarithm is base 2, i.e, log<sub>2</sub>N
+
+
+
+# Comparison between standard complexities
+
+
+![Common Time complexities](https://cdn-images-1.medium.com/max/1682/1*HwLR-DKk0lYNEMpkH475kg.png)
+
+___
+
+# Further Reading
+1. Chapter 1,3 of Introduction to Algorithms, Second Edition, by Thomas Cormen, Charles Leiserson, Ronald Rivest, Clifford Stein.
+2. https://www.topcoder.com/community/data-science/data-science-tutorials/computational-complexity-section-1/
+3. https://www.cs.cmu.edu/~adamchik/15-121/lectures/Algorithmic%20Complexity/complexity.html
+4. https://www.hackerearth.com/practice/basic-programming/complexity-analysis/time-and-space-complexity/tutorial/
+5. http://bigocheatsheet.com/ - contains complexities of standard sorting algorithms and standard data structures
