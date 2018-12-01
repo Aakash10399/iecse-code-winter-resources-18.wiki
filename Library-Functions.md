@@ -303,6 +303,7 @@ int a=1 , b=2 , c=3 , d=4;
 int maximum = max(max(a , b) , max(c , d)); // maximum of four numbers
 int minimum = min(min(a , b) , min(c , d)); // minimum of four numbers
 ```
+Java equivalent
 ```Java
 int a = 1,b = 2,c = 3,d = 4;
 int maximum = Math.max( Math.max(a,b) , Math.max(c,d) );
