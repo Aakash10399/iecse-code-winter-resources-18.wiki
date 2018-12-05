@@ -144,7 +144,7 @@ for(int i=0;i<n;i++)
 ## Logarithmic Time or &#927;(log N)
 This is when the algorithm breaks down into two subproblems. For example, the binary search algorithm follows &#927;(log N) complexity.
 ```cpp
-int binsearch(int arr[],int low,int mid)
+int binsearch(int arr[],int low,int high)
 {
     int mid = (low + high)/2;
     if(item == arr[mid])
