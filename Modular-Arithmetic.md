@@ -64,11 +64,11 @@ Check out the implementation [here](https://www.geeksforgeeks.org/multiplicative
 We can use this theorem to calculate the modular inverse, 
 
 ``` 
-a^m-1 ≡ 1 (mod m) 
+a^(m-1) ≡ 1 (mod m) 
 
 If we multiply both sides with a-1, we get 
 
-a^-1 ≡ a^m-2 (mod m) 
+a^(-1) ≡ a^(m-2) (mod m) 
 ```
 
 Check out the implementation [here](https://www.geeksforgeeks.org/fermats-little-theorem/) 
